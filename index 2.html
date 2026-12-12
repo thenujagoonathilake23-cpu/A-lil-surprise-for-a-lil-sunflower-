@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little World of Sunshine 🌻</title>
+<meta name="claude:search" content="A sunflower-themed friendship gift site with a password gate, a petal-catching sunflower garden, a happiness corner with jokes, compliments and surprises, and a gentle personal message. Soft pastel look with floating clouds. Games: a platformer, a mystery room, a bubble shooter and a flower match puzzle.">
+<style>
+:root{--bg:#fff6d6;--bg2:#cfeaf5;--ink:#4a3b12;--card:#ffffffcc;--gold:#f6b800;--leaf:#5a9a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#2b2a3d;--bg2:#1f2a44;--ink:#fff1c2;--card:#3a3a55cc}}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Trebuchet MS',serif;color:var(--ink)}
+body{background:linear-gradient(var(--bg2),var(--bg) 70%);min-height:100vh;overflow-x:hidden}
+.cloud{position:fixed;font-size:64px;opacity:.7;animation:drift 60s linear infinite;pointer-events:none}
+@keyframes drift{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+.screen{display:none;padding:18px;max-width:640px;margin:0 auto;position:relative;z-index:2;animation:in .6s}
+.screen.on{display:block}@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.card{background:var(--card);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 6px 20px #0001;text-align:center}
+h1,h2{margin:.3em 0}button{font:inherit;border:0;border-radius:999px;padding:12px 22px;background:var(--gold);color:#3a2a00;font-weight:bold;cursor:pointer;margin:5px;box-shadow:0 3px 0 #b98a00}
+button:active{transform:translateY(2px)}button:disabled{opacity:.5}
+input{font:inherit;font-size:20px;padding:10px;border-radius:14px;border:2px solid var(--gold);text-align:center;width:170px;letter-spacing:3px}
+.shake{animation:sh .4s}@keyframes sh{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:none;overflow-x:auto;white-space:nowrap;padding:8px;background:var(--card);backdrop-filter:blur(6px)}
+nav button{padding:8px 14px;font-size:14px}nav button.dis{background:#ccc;box-shadow:none;color:#666}
+#garden{position:relative;height:56vh;min-height:300px;border-radius:22px;overflow:hidden;background:linear-gradient(#fffaf0,#fcefd0 72%,#d9e6b4 73%);touch-action:manipulation}
+.petal{position:absolute;padding:10px;margin:-10px;font-size:30px;cursor:pointer;user-select:none;will-change:transform}
+.fl{position:absolute;bottom:2%;transition:all 1.6s ease-in-out;user-select:none}
+.glow{filter:drop-shadow(0 0 12px gold) drop-shadow(0 0 20px #fff)}
+.spark{position:absolute;pointer-events:none;animation:sp 1s forwards}@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+.pop{animation:pop .5s}@keyframes pop{from{transform:scale(.3);opacity:0}}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--gold);padding:12px 18px;border-radius:16px;z-index:20;display:none;max-width:90%;text-align:center;color:#3a2a00}
+.msg{font-size:20px;min-height:64px;display:flex;align-items:center;justify-content:center}
+#music{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--card);border-radius:20px;padding:6px 10px}
+#music button{padding:6px 12px;margin:0}#music input{width:80px;padding:0;letter-spacing:0}
+.ft{position:absolute;left:0;top:0;width:var(--s);height:var(--s);display:flex;align-items:center;justify-content:center;font-size:calc(var(--s)*.68);transition:transform .25s ease,opacity .22s,scale .22s;user-select:none;-webkit-user-select:none}
+.ft.pop{opacity:0;scale:0}.ft.sel{background:#f6b80066;border-radius:12px}.ft[data-s]{filter:drop-shadow(0 0 6px gold)}
+.ft[data-s]::after{position:absolute;right:1px;top:-2px;font-size:calc(var(--s)*.34)}.ft[data-s=h]::after{content:'↔'}.ft[data-s=v]::after{content:'↕'}.ft[data-s=b]::after{content:'✦'}
+#fmb{position:relative;margin:8px auto;touch-action:none;background:#fff8e7;border-radius:16px;overflow:hidden}
+:root,:root:not([data-theme=light]){--bg:#f8f0d8;--bg2:#fffdf6;--ink:#4b5b3b;--card:#fffdf7;--gold:#f3d36b;--line:#eadfb8}
+body{background:radial-gradient(circle at 15% 0,#fff 0,transparent 45%),linear-gradient(#fffdf6,#f8f0d8)}
+h1,h2,h3{font-weight:400;color:#4b5b3b}h1{font-size:2.1rem;line-height:1.15}
+.card{background:#fffdf7;border:2px solid var(--line);box-shadow:0 8px 22px #c9b46a22}
+button{background:#fffdf7;color:#4b5b3b;border:2px solid var(--line);box-shadow:0 4px 12px #c9b46a22;font-family:'Trebuchet MS',Verdana,sans-serif}
+button.dis{background:#f1ecd9;color:#9a9a80}nav{background:#fffdf7ee;border-bottom:1px solid var(--line)}nav button{box-shadow:none}
+input{border-color:var(--line);background:#fffdf7;color:#4b5b3b}.cloud{opacity:.35}
+.eyebrow{font:bold 13px 'Trebuchet MS',Verdana,sans-serif;letter-spacing:.35em;color:#8a9a5b;text-transform:uppercase}
+.sf svg{animation:sway 6s ease-in-out infinite;transform-origin:50% 100%;max-width:60%;height:auto}@keyframes sway{50%{transform:rotate(2.5deg)}}
+.sub{font-size:1.05rem;color:#7b8a5a}.foot{font:14px 'Trebuchet MS',Verdana,sans-serif;color:#9a9a6a;margin:16px 0 4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.tiles button{border-radius:26px;padding:16px 6px;font-size:15px;line-height:2;margin:0}
+</style></head><body>
+<div class="cloud" style="top:6%">☁️</div><div class="cloud" style="top:22%;animation-delay:-30s;font-size:44px">☁️</div>
+<div id="toast"></div>
+
+<section class="screen on" id="gate"><div class="card"><div class="eyebrow">A tiny pocket of sunshine</div><div class="sf"></div>
+<h1>Hey, sunshine! ☀️</h1><p>A little surprise is waiting for you.<br>But first, you’ll need the secret password.</p>
+<input id="pw" type="password" maxlength="20" autocomplete="off" aria-label="Password">
+<div><button id="eye">👁 Show</button><button id="go">Enter</button><button id="hint">💡 Need a hint?</button></div><p id="hinttxt" aria-live="polite"></p><p id="pwmsg" aria-live="polite"></p></div></section>
+
+<nav id="nav"></nav>
+
+<section class="screen" id="home"><div class="card"><div class="eyebrow">A tiny pocket of sunshine</div><div class="sf"></div>
+<h1>Hey, you. I made a little something for you.</h1>
+<button id="bright">Let’s make today a little brighter ☀️</button>
+<div class="tiles"><button data-go="gardenS"><span style="font-size:30px">🌻</span><br>Garden</button><button data-go="happy"><span style="font-size:30px">☀️</span><br>Happiness</button><button data-go="games"><span style="font-size:30px">🎮</span><br>Arcade</button><button data-go="msgS"><span style="font-size:30px">💌</span><br>Message</button></div><p class="sub">Pick whichever feels right. There’s no rush.</p>
+<p id="rem" style="display:none" class="pop">Just a little reminder that even cloudy days have sunshine somewhere.</p><p class="foot">made with a little sunshine 🌻</p></div></section>
+
+<section class="screen" id="gardenS"><h2>Sunflower Garden 🌻</h2>
+<p>Tap a falling petal and watch it become a sunflower.</p>
+<div id="garden"></div>
+<div class="card">Level <b id="lvn">1</b> of 10: <b id="lvp">0</b> / <b id="lvt">10</b> sunflowers<br>Total grown: <b id="cnt">0</b> <button id="calm">Just relax (pause petals)</button></div></section>
+
+<section class="screen" id="happy"><h2>The Happiness Corner ☀️</h2>
+<div class="card"><div class="msg" id="out">Pick something below. 🌻</div>
+<button data-k="sun">Give me a little sunshine!</button>
+<button data-k="comp">💛 Compliment</button>
+<button data-k="surp">🎁 Surprise</button>
+<button data-k="hard">🌈 Difficult-day note</button></div>
+<div class="card"><h2>Joke Generator 😂</h2><div class="msg" id="joke">Ready when you are!</div>
+<button id="rev" style="display:none">Reveal the answer</button>
+<button id="jnext">Make me laugh again!</button><button id="jfav">⭐ Save to favourites</button>
+<button id="jshow">Funniest jokes</button><div id="favs"></div></div></section>
+
+<section class="screen" id="games"><h2>The Sunshine Arcade 🎮</h2><div class="card">
+<h3>🌤️ Sunshine Adventure</h3><p>Hop across floating islands, collect stars, dodge spikes and reach the 🚩. Move with ← → (or A/D), jump with Space/↑, or use the on-screen buttons. You have 5 lives per level, and checkpoints save your spot.</p><div id="lvs"></div></div>
+<div id="gw" style="display:none"><canvas id="cv" width="800" height="400" style="width:100%;border-radius:18px;background:linear-gradient(#bfe6ff,#fff3b0);touch-action:none"></canvas>
+<div id="ov" class="card" style="display:none"></div>
+<div style="text-align:center"><button data-c="L">◀</button><button data-c="R">▶</button><button data-c="J">⤒ Jump</button><br><button id="gp">⏸ Pause</button><button id="gr">↻ Restart</button><button id="gm">⬅ Levels</button></div></div>
+<div class="card"><h3>🔍 The Mystery Room</h3><p>Five rooms. Tap objects to find clues, then solve each puzzle. Every answer comes from the clues.</p><button id="mrgo">Enter the Mystery Room</button></div><div class="card"><h3>🫧 Bubble Pop Challenge</h3><p>Aim with your mouse or finger, then click or release to shoot. Match 3 or more of the same colour to pop them, and bubbles left hanging drop for bonus points. Pop on consecutive shots to build a combo (up to ×5). 💣 pops everything around it, 🌈 copies the colour it touches, and grey stones can only be dropped. If you go 6 shots without popping, two new rows arrive. Don’t let bubbles cross the dotted line. Clear every coloured bubble to win!</p><div id="bpl"></div><div id="bpw" style="display:none"><canvas id="bc" width="360" height="520" style="width:100%;max-width:380px;border-radius:18px;touch-action:none;background:#fffaf0"></canvas><div id="bpo" class="card" style="display:none"></div><div><button id="bpp">⏸ Pause</button><button id="bpr">↻ Restart</button><button class="mb">🔊</button><button id="bpq">⬅ Levels</button></div></div></div>
+<div class="card"><h3>🌸 Flower Match</h3><p>Swipe a flower toward its neighbour (or tap two neighbours) to swap them. Match 3 or more in a row. Match 4 to grow a striped flower (↔ clears its row, ↕ its column), and match 5 for a ✦ burst that clears the area around it. Swap two special flowers together for a bigger blast. Reach each level’s goal before you run out of moves.</p><div id="fml"></div><div id="fmw" style="display:none"><div id="fmh" style="font-weight:bold"></div><div id="fmb"></div><div id="fmo" class="card" style="display:none"></div><div><button id="fmp">⏸ Pause</button><button id="fmr">↻ Restart</button><button class="mb">🔊</button><button id="fmq">⬅ Levels</button></div></div></div><div id="mrw" class="card" style="display:none"></div></section>
+
+<section class="screen" id="msgS"><h2>A Little Message 🌻</h2><div class="card"><button id="reveal">Open</button>
+<div id="pm" style="display:none;line-height:1.7" class="pop">
+<p>Whenever the world feels a little too heavy, I hope you remember that there’s still sunshine waiting for you.</p>
+<p>You don’t have to have everything figured out today. Take your time, breathe, and remember that one difficult day doesn’t define everything ahead.</p>
+<p>Here’s a little sunshine for you. 🌻</p></div></div></section>
+
+<div id="music"><button id="mt">🎵 Music: off</button> <input id="vol" type="range" min="0" max="1" step=".05" value=".3" aria-label="Volume"></div>
+
+<script>
+const PASSWORDS=["SUN123","Sunflowers"]; // add or change secret passwords here (not case-sensitive)
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3000)}
+/* audio */
+let ac,master,musicOn=false,mTimer;
+function ctx(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=+$('vol').value;master.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,d=.4,t='sine',g=.2){const a=ctx();if(!a)return;const o=a.createOscillator(),v=a.createGain();o.type=t;o.frequency.value=f;v.gain.setValueAtTime(g,a.currentTime);v.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(v);v.connect(master);o.start();o.stop(a.currentTime+d)}
+const sc=[261.6,329.6,392,523.3,392,329.6,440,349.2,261.6,392,523.3,659.3];let ni=0;
+$('mt').onclick=()=>{musicOn=!musicOn;$('mt').textContent='🎵 Music: '+(musicOn?'on':'off');clearInterval(mTimer);if(musicOn){if(!ctx()){toast('Audio isn’t available here.');musicOn=false;return}mTimer=setInterval(()=>tone(sc[ni++%sc.length],1.2,'triangle',.12),520)}};
+$('vol').oninput=e=>{if(master)master.gain.value=+e.target.value};
+const sfx=(a,b)=>{tone(a,.2);setTimeout(()=>tone(b,.3),120)};
+/* gate */
+$('eye').onclick=()=>{const p=$('pw');p.type=p.type==='password'?'text':'password';$('eye').textContent=p.type==='password'?'👁 Show':'🙈 Hide'};
+function tryPw(){ctx();if(PASSWORDS.some(p=>p.toLowerCase()===$('pw').value.trim().toLowerCase())){$('pwmsg').textContent='Access granted! Your little sunshine corner is ready. 🌻';sfx(523,784);setTimeout(()=>{show('home');$('nav').style.display='block'},1300)}else{$('pwmsg').textContent='Hmm, not quite. Try again! 🌥️';if(++wrongN===2)$('hint').click();const c=$('gate').firstChild;c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('pw').select()}}
+const HINTS=['It’s a flower that always turns its face toward the sun. 🌻','It’s the flower that fills this whole little world, and there are lots of them, so it’s plural.','It has 10 letters and starts with a capital S. The first three letters are what shines in the sky. ☀️','Sun + the flowers you grow in the garden = the password!'];let hintN=0,wrongN=0;
+$('hint').onclick=()=>{$('hinttxt').textContent='💡 Hint '+(hintN%HINTS.length+1)+' of '+HINTS.length+': '+HINTS[hintN%HINTS.length];hintN++;$('hint').textContent='💡 Another hint'};
+$('go').onclick=tryPw;$('pw').onkeydown=e=>{if(e.key==='Enter')tryPw()};
+/* nav */
+const S=[['home','🏠 Home'],['gardenS','🌻 Garden'],['happy','☀️ Happiness'],['games','🎮 Arcade'],['msgS','💌 Message']];
+S.forEach(([id,l])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>show(id);$('nav').appendChild(b)});
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='gardenS')startPetals();scrollTo(0,0)}
+$('bright').onclick=()=>{$('rem').style.display='block';sfx(660,880);setTimeout(()=>show('gardenS'),1800)};
+/* garden */
+const G=$('garden');let grown=store.get('grown',0),calm=false,petals=[],raf,run=false;
+function sparkle(x,y){for(let i=0;i<10;i++){const s=document.createElement('div');s.className='spark';s.textContent='✨';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--x',(Math.random()*90-45)+'px');s.style.setProperty('--y',(Math.random()*90-45)+'px');G.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function addFlower(x,y,instant){const f=document.createElement('div');f.className='fl';f.textContent='🌻';const w=G.clientWidth;const tx=Math.random()*(w-50),sz=26+Math.random()*28;f.style.fontSize=sz+'px';if(instant){f.style.left=tx+'px'}else{f.style.left=x+'px';f.style.bottom=(G.clientHeight-y)+'px';requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.left=tx+'px';f.style.bottom='2%'}))}G.appendChild(f)}
+function newPetal(){if(petals.length>34)return;const p=document.createElement('div');p.className='petal';p.textContent='🌼';const o={e:p,x:Math.random()*(G.clientWidth-40),y:-40,v:.35+Math.random()*.7,r:0,rv:(Math.random()-.5)*2,ph:Math.random()*6,s:.6+Math.random()*.6};p.style.fontSize=(24*o.s)+'px';p.addEventListener('pointerdown',ev=>{ev.preventDefault();pick(o)});G.appendChild(p);petals.push(o)}
+function pick(o){if(o.done)return;o.done=true;petals=petals.filter(q=>q!==o);const p=o.e;p.classList.add('glow');tone(660,.3);let a=0;const t=setInterval(()=>{a+=30;p.style.transform=`translate(${o.x}px,${o.y}px) rotate(${a}deg) scale(${1+a/360})`;if(a>=360){clearInterval(t);p.textContent='🌱';setTimeout(()=>{p.textContent='🌻';sparkle(o.x,o.y);sfx(784,988);setTimeout(()=>{p.remove();addFlower(o.x,o.y);grown++;store.set('grown',grown);$('cnt').textContent=grown;if(grown%10===0)gold()},900)},250)}},30)}
+function gold(){const g=document.createElement('div');g.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff8c0dd;font-size:90px;text-align:center;z-index:5;animation:in .8s';g.innerHTML='🌟🌻🌟<div style="font-size:20px;padding:10px">You just made this little world a little brighter. ☀️</div>';G.appendChild(g);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.5),i*150));setTimeout(()=>g.remove(),4000)}
+let last=0;function loop(t){if(!run)return;if(!calm&&t-last>300){newPetal();last=t}if(!calm)petals.forEach(o=>{if(o.done)return;o.y+=o.v;o.ph+=.03;o.x+=Math.sin(o.ph)*.6;o.r+=o.rv;o.e.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.r}deg)`;if(o.y>G.clientHeight&&!o.done){o.e.remove();o.done=true}});petals=petals.filter(o=>!o.done);raf=requestAnimationFrame(loop)}
+function startPetals(){if(run)return;run=true;raf=requestAnimationFrame(loop)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;cancelAnimationFrame(raf)}else if($('gardenS').classList.contains('on'))startPetals()});
+$('calm').onclick=()=>{calm=!calm;$('calm').textContent=calm?'Bring the petals back':'Just relax (pause petals)'};
+$('nav').addEventListener('click',()=>{if(!$('gardenS').classList.contains('on')){run=false;cancelAnimationFrame(raf);petals.forEach(o=>o.e.remove());petals=[];G.querySelectorAll('.spark').forEach(s=>s.remove())}});
+$('cnt').textContent=grown;for(let i=0;i<Math.min(grown,25);i++)addFlower(0,0,true);
+/* happiness */
+const SUN=["You’re allowed to take today one tiny step at a time.","Somewhere, a sunflower is turning toward you right now. 🌻","Fun fact: you’ve survived 100% of your hard days so far.","Drink some water, stretch, and give yourself a gold star. ⭐","The world is a bit nicer with you in it.","Even penguins slip sometimes. They just slide it into a style.","Today’s forecast: a small chance of snacks.","You’re doing better than you think."];
+const COMP=["You have a really thoughtful way of seeing things.","Your creativity makes ordinary things feel special.","You keep trying even when things are hard. That takes real strength.","You’re kind in ways people don’t always say out loud.","You’ve got a great sense of humour.","You’re someone people feel comfortable around.","Your effort matters, even on the quiet days.","You’re more resilient than you realise."];
+const HARD=["It’s okay to have a difficult day.","You don’t have to be happy all the time.","Taking a break is okay. Rest counts.","Small progress still matters.","Tomorrow brings new possibilities.","You don’t have to fix everything today."];
+const SURP=["🎉 Confetti for you!","🦆 A duck says: you’ve got this.","🌈 Rainbow unlocked!","🍪 A virtual cookie, no calories.","🐝 A bee hums you a happy tune.","☁️ This cloud is just a sofa for the sun.","💃 Do a tiny victory dance. Right now!"];
+const bag={};function pickBag(k,a){if(!bag[k]||!bag[k].length)bag[k]=a.map((_,i)=>i).sort(()=>Math.random()-.5);return a[bag[k].pop()]}
+function say(t){const o=$('out');o.classList.remove('pop');void o.offsetWidth;o.classList.add('pop');o.textContent=t;sfx(523+Math.random()*200,784)}
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k==='surp'){const t=pickBag('s',SURP);say(t);if(Math.random()<.3){document.body.animate([{filter:'hue-rotate(0)'},{filter:'hue-rotate(360deg)'}],1200)}}else say(pickBag(k,{sun:SUN,comp:COMP,hard:HARD}[k]))});
+const J=["Why did the scarecrow win an award?|He was outstanding in his field.","What do you call a bear with no teeth?|A gummy bear.","I’m reading a book about anti-gravity.|It’s impossible to put down.","What do you call a sleeping dinosaur?|A dino-snore.","Why don’t eggs tell jokes?|They’d crack each other up.","What did the ocean say to the beach?|Nothing, it just waved.","I used to hate facial hair…|but then it grew on me.","Why did the cookie go to the doctor?|It felt crumby.","What do you call a fish wearing a bowtie?|Sofishticated.","Why can’t you give Elsa a balloon?|She’ll let it go.","What do cats eat for breakfast?|Mice Krispies.","Why was the math book sad?|It had too many problems.","I told my plant a joke.|It was a little stalky… I mean, it grew on it.","What did one wall say to the other?|I’ll meet you at the corner.","Why did the bicycle fall over?|It was two-tired.","What do you call cheese that isn’t yours?|Nacho cheese.","How does a penguin build its house?|Igloos it together.","What did the sunflower say to her daughter?|You’re growing up fast!","Why do bees have sticky hair?|They use honeycombs.","What’s a cow’s favourite music?|Moo-sic.","What has hands but can’t clap?|A clock.","What gets wetter the more it dries?|A towel.","What has keys but can’t open locks?|A piano.","What can you catch but not throw?|A cold.","What has a head and a tail but no body?|A coin.","The more you take, the more you leave behind. What am I?|Footsteps.","What goes up when rain comes down?|An umbrella.","What has many teeth but can’t bite?|A comb.","I tried to catch fog yesterday.|I mist.","Why did the tomato blush?|It saw the salad dressing.","What do you call a dog magician?|A labracadabrador.","Why are frogs so happy?|They eat whatever bugs them.","What do you call a pig that does karate?|A pork chop.","How do you organise a space party?|You planet.","Why did the golfer bring two pairs of pants?|In case he got a hole in one.","I’m on a seafood diet.|I see food and I eat it.","What do you call an alligator in a vest?|An investigator.","Why did the banana go to the doctor?|It wasn’t peeling well.","What do you call a lazy kangaroo?|A pouch potato.","Why do owls never lose at hide-and-seek?|They’re always a hoot ahead.","I would tell you a construction joke…|but I’m still working on it.","Why did the teddy bear skip dessert?|She was already stuffed.","What did the left eye say to the right eye?|Between us, something smells.","Why was the computer cold?|It left its Windows open.","What’s orange and sounds like a parrot?|A carrot.","What do you call a snowman in summer?|A puddle.","How do you make a lemon drop?|Let it fall.","Why did the sun skip college?|It already had a million degrees.","What do you call a sleepy cow?|A bull-dozer.","Why did the jelly wobble to school?|It wanted to be a smarty.","What’s a ghost’s favourite fruit?|Boo-berries."];
+let cur=null,favs=store.get('favs',[]);const jfun=[0,1,3,9,17,28,35,44];
+function showJoke(i){cur=i;const [q,a]=J[i].split('|');const rid=/\?$|what am i\?$/i.test(q)&&!q.includes('…');const m=$('joke');m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop');if(rid){m.textContent=q;$('rev').style.display='inline-block';$('rev').onclick=()=>{m.textContent=q+' → '+a;$('rev').style.display='none';sfx(392,784);m.animate([{transform:'rotate(-3deg) scale(1.1)'},{transform:'rotate(3deg)'},{transform:'none'}],500)}}else{m.textContent=q+' … '+a;$('rev').style.display='none';sfx(392,784)}}
+$('jnext').onclick=()=>showJoke(J.indexOf(pickBag('j',J)));
+$('jfav').onclick=()=>{if(cur===null)return toast('Tell me a joke first!');if(!favs.includes(cur)){favs.push(cur);store.set('favs',favs)}toast('Saved ⭐');drawF(favs)};
+$('jshow').onclick=()=>drawF(jfun);
+function drawF(a){$('favs').innerHTML=a.map(i=>'<p>'+J[i].replace('|',' … ')+'</p>').join('')||'<p>Nothing here yet.</p>'}
+pick=function(o){if(o.done)return;o.done=true;const p=o.e;p.classList.add('glow');tone(660,.3);p.style.transition='transform .9s ease-out';p.style.transform=`translate(${o.x}px,${o.y}px) rotate(360deg) scale(1.4)`;setTimeout(()=>{p.textContent='🌻';p.style.transition='transform .8s cubic-bezier(.3,1.6,.5,1)';p.style.transform=`translate(${o.x}px,${o.y}px) scale(1.7)`;sparkle(o.x+12,o.y+12);sfx(784,988);setTimeout(()=>{p.remove();addFlower(o.x,o.y);grown++;store.set('grown',grown);$('cnt').textContent=grown;bloomed()},1100)},900)};
+let gl=store.get('glv',1),gpr=store.get('gprog',0);
+function gHud(){$('lvn').textContent=gl;$('lvt').textContent=gl*10;$('lvp').textContent=gpr}
+gold=function(m){const g=document.createElement('div');g.style.cssText='position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff8c0ee;font-size:90px;text-align:center;z-index:5;animation:in .8s';g.innerHTML='🌟🌻🌟<div style="font-size:20px;padding:10px">'+m+'<br>You just made this little world a little brighter. ☀️</div>';G.appendChild(g);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.5),i*150));setTimeout(()=>g.remove(),4500)};
+function bloomed(){if(gl===10&&gpr>=100)return;gpr++;if(gpr>=gl*10){if(gl<10){gl++;gpr=0;gold('Level '+(gl-1)+' complete! Level '+gl+' begins.')}else gold('You grew the whole garden! All 10 levels complete. 🌻')}store.set('glv',gl);store.set('gprog',gpr);gHud()}
+gHud();
+/* platformer */
+const LV=[{w:1600,p:[[0,360,500],[580,360,420],[1080,360,520],[350,270,100],[800,270,120]],h:[],c:[[1100,320]],g:[1550,320]},
+{w:1900,p:[[0,360,400],[480,360,200],[760,300,150],[1000,360,200],[1280,300,120],[1480,360,420]],h:[[560,340],[1080,340]],c:[[1020,320]],g:[1850,320]},
+{w:2200,p:[[0,360,300],[390,320,100],[570,280,100],[750,320,100],[930,360,150],[1180,300,100],[1370,250,100],[1560,300,100],[1750,360,450]],h:[[1000,340],[1900,340]],c:[[1200,260]],g:[2150,320]},
+{w:2400,p:[[0,360,250],[340,330,90],[510,290,90],[690,250,90],[870,290,90],[1050,330,90],[1230,360,200],[1520,300,90],[1700,250,90],[1880,300,90],[2060,360,340]],h:[[1300,340],[2150,340],[2250,340]],c:[[1250,320]],g:[2350,320]},
+{w:2700,p:[[0,360,200],[290,320,80],[460,270,80],[630,220,80],[800,270,80],[970,320,80],[1140,360,120],[1350,300,80],[1530,240,80],[1710,300,80],[1890,360,120],[2100,310,80],[2280,360,420]],h:[[1180,340],[1910,340],[2400,340],[2500,340]],c:[[1150,320],[1910,320]],g:[2650,320]}];
+let G1=null,lvOK=store.get('lvOK',1),gbest=store.get('gstars',{}),gk={},graf=0;
+function menu(){stopG();G1=null;$('gw').style.display='none';renderLv()}
+function renderLv(){$('lvs').innerHTML=LV.map((l,i)=>i<lvOK?`<button onclick="startG(${i})">Level ${i+1}${gbest[i]?' ⭐'+gbest[i]:''}</button>`:`<button class="dis" disabled>🔒 Level ${i+1}</button>`).join('')}
+function startG(n){const L=LV[n];G1={n,L,x:30,y:300,vx:0,vy:0,on:0,lives:5,got:0,rs:[30,300],st:L.p.filter((_,i)=>i%2).map(([x,y,w])=>[x+w/2,y-40,0]),paused:0,done:0};$('gw').style.display='block';$('ov').style.display='none';$('gp').textContent='⏸ Pause';cancelAnimationFrame(graf);graf=requestAnimationFrame(gtick);$('gw').scrollIntoView({behavior:'smooth'})}
+function stopG(){cancelAnimationFrame(graf);if(G1&&!G1.done)G1.paused=1}
+function gtick(){const g=G1;if(!g)return;if(!g.paused&&!g.done)upd(g);draw(g);graf=requestAnimationFrame(gtick)}
+function die(g){g.lives--;tone(150,.4,'sawtooth',.15);if(g.lives<=0){g.done=1;ovl('Game over 🌥️','Everyone needs a break. Try again whenever you like!',`<button onclick="startG(${g.n})">Try again</button><button onclick="menu()">Levels</button>`)}else{g.x=g.rs[0];g.y=g.rs[1];g.vy=0}}
+function ovl(t,p,b){const o=$('ov');o.style.display='block';o.innerHTML=`<h2>${t}</h2><p>${p}</p>${b}`}
+function upd(g){const L=g.L;g.vx=((gk.R?1:0)-(gk.L?1:0))*3.4;g.vy+=.55;if(gk.J&&g.on){g.vy=-11.5;tone(520,.1,'square',.08)}
+g.x=Math.max(0,Math.min(L.w-24,g.x+g.vx));const pb=g.y+30;g.y+=g.vy;g.on=0;
+if(g.vy>=0)for(const[x,y,w]of L.p)if(g.x+24>x&&g.x<x+w&&pb<=y+1&&g.y+30>=y){g.y=y-30;g.vy=0;g.on=1}
+for(const c of L.c)if(g.x>c[0]&&c[0]>g.rs[0]){g.rs=c;toast('Checkpoint! 🚩')}
+for(const s of g.st)if(!s[2]&&Math.abs(g.x+12-s[0])<26&&Math.abs(g.y+15-s[1])<30){s[2]=1;g.got++;sfx(880,1175)}
+for(const[x,y]of L.h)if(g.x+24>x+3&&g.x<x+17&&g.y+30>y+4&&g.y<y+20)return die(g);
+if(g.y>480)return die(g);
+if(g.x+24>L.g[0]&&g.x<L.g[0]+30&&Math.abs(g.y-L.g[1])<60){g.done=1;const t=g.st.length;gbest[g.n]=Math.max(gbest[g.n]||0,g.got);store.set('gstars',gbest);lvOK=Math.max(lvOK,Math.min(5,g.n+2));store.set('lvOK',lvOK);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.4),i*140));const last=g.n===4;ovl(last?'You finished the adventure! 🌻':'Level complete! 🎉',`⭐ ${g.got} / ${t}`,(last?'':`<button onclick="startG(${g.n+1})">Next level</button>`)+`<button onclick="startG(${g.n})">Replay</button><button onclick="menu()">Levels</button>`);renderLv()}}
+function draw(g){const c=$('cv').getContext('2d'),L=g.L,cx=Math.max(0,Math.min(L.w-800,g.x-300));c.clearRect(0,0,800,400);c.save();c.translate(-cx,0);
+c.fillStyle='#fff';c.globalAlpha=.7;for(let i=0;i<L.w/300;i++){c.beginPath();c.arc(i*300+80,60+(i%3)*30,28,0,7);c.arc(i*300+110,55+(i%3)*30,22,0,7);c.fill()}c.globalAlpha=1;
+for(const[x,y,w]of L.p){c.fillStyle='#8b5a2b';c.fillRect(x,y,w,Math.min(40,480-y));c.fillStyle='#5a9a45';c.fillRect(x,y,w,8)}
+c.fillStyle='#e0533a';for(const[x,y]of L.h){c.beginPath();c.moveTo(x,y+20);c.lineTo(x+10,y);c.lineTo(x+20,y+20);c.fill()}
+c.font='24px serif';for(const s of g.st)if(!s[2])c.fillText('⭐',s[0]-12,s[1]+8);for(const k of L.c)c.fillText('🚩',k[0],k[1]+30);c.font='34px serif';c.fillText('🏁',L.g[0],L.g[1]+34);
+c.fillStyle='#f6b800';c.beginPath();c.arc(g.x+12,g.y+15,15,0,7);c.fill();c.fillStyle='#4a3b12';c.fillRect(g.x+7,g.y+10,3,5);c.fillRect(g.x+15,g.y+10,3,5);c.fillRect(g.x+8,g.y+19,9,2);c.restore();
+c.font='20px sans-serif';c.fillStyle='#4a3b12';c.fillText('❤️'.repeat(g.lives)+'   ⭐ '+g.got+'/'+g.st.length,12,26);if(g.paused){c.font='bold 36px sans-serif';c.fillText('Paused',330,200)}}
+addEventListener('keydown',e=>{if(!$('games').classList.contains('on')||!G1)return;const k={ArrowLeft:'L',a:'L',ArrowRight:'R',d:'R',ArrowUp:'J',w:'J',' ':'J'}[e.key];if(k){gk[k]=1;e.preventDefault()}});
+addEventListener('keyup',e=>{const k={ArrowLeft:'L',a:'L',ArrowRight:'R',d:'R',ArrowUp:'J',w:'J',' ':'J'}[e.key];if(k)gk[k]=0});
+document.querySelectorAll('[data-c]').forEach(b=>{const c=b.dataset.c;b.addEventListener('pointerdown',e=>{e.preventDefault();ctx();gk[c]=1});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>gk[c]=0));b.addEventListener('contextmenu',e=>e.preventDefault())});
+$('gp').onclick=()=>{if(!G1||G1.done)return;G1.paused=!G1.paused;$('gp').textContent=G1.paused?'▶ Resume':'⏸ Pause'};$('gr').onclick=()=>{if(G1)startG(G1.n)};$('gm').onclick=menu;
+const _show=show;show=function(id){if(id!=='games')stopG();else if(G1&&!G1.done){cancelAnimationFrame(graf);graf=requestAnimationFrame(gtick)}_show(id)};menu();
+/* mystery room */
+const MR=[
+{t:'The Garden Shed',e:'🏚️',o:[['🪴','Flower pot','Three petals are painted on it.'],['🚿','Wall','Two watering cans hang here.'],['🪜','Ladder','It has four steps.']],q:'The lock wants three digits: petals, cans, steps, in that order.',a:['324'],h:['Check every object in the shed.','Petals 3, cans 2, steps 4. Put them in order.']},
+{t:'The Library',e:'📚',o:[['📖','Open book','“Light makes me. Darkness hides me.”'],['🕯️','Candle','Walk away from it and I stretch out behind you.'],['🖼️','Painting','A tall tree, and a long dark shape lying beside it.']],q:'A riddle is carved on the door: “I follow you all day, but vanish in the dark.” What am I?',a:['shadow','a shadow','my shadow'],h:['Think about what light creates.','It starts with S and shows up beside you in sunshine.']},
+{t:'The Kitchen',e:'🍯',o:[['🍯','Jar A','Jar A holds 5 honey drops.'],['🫙','Jar B','Jar B holds double what Jar A holds.'],['🥣','Jar C','Jar C holds 3 fewer than Jar B.']],q:'The recipe card asks: how many honey drops are there in all three jars?',a:['22'],h:['Work out A, then B, then C.','A=5, B=10, C=7. Add them up.']},
+{t:'The Music Room',e:'🎹',o:[['🎼','Sheet music','The notes read: 19 – 21 – 14'],['🎹','Piano lid','Scratched inside: A=1, B=2, C=3 … Z=26'],['🪑','Stool','A note: “Turn the numbers into letters.”']],q:'What word do the notes spell?',a:['sun'],h:['Use the alphabet code on the piano.','19 is S. Keep going.']},
+{t:'The Attic',e:'🔭',o:[['🔭','Telescope','It points at a painting of 7 sunflowers.'],['📦','Old box','A label: “3 golden stars on every sunflower.”'],['🧸','Teddy','A tag: “Count every star.”']],q:'The last lock asks: how many golden stars are there in total?',a:['21'],h:['Combine the telescope and box clues.','7 sunflowers × 3 stars.']}];
+let mr={i:store.get('mrRoom',0),f:[],hn:0,ok:0};
+function mrDraw(){const w=$('mrw');w.style.display='block';const r=MR[mr.i];
+w.innerHTML=`<p>Room ${mr.i+1} of 5</p><h2>${r.t}</h2><div style="font-size:64px">${r.e}</div><p>Tap things to look around:</p>`+r.o.map((o,k)=>`<button onclick="mrLook(${k})">${o[0]} ${o[1]}</button>`).join('')+`<div id="mrn" style="text-align:left;margin:10px 0">${mr.f.map(k=>'<p>📝 '+r.o[k][2]+'</p>').join('')}</div><p><b>${r.q}</b></p>`+(mr.ok?`<p class="pop">✨ Click! A secret compartment slides open.</p><button onclick="mrNext()">${mr.i<4?'Next room →':'Open the last compartment'}</button>`:`<input id="mra" maxlength="20" style="width:150px" aria-label="Answer"><button onclick="mrCheck()">Unlock</button><button onclick="mrHint()">💡 Hint</button><p id="mrh">${mr.hn?'💡 '+r.h[mr.hn-1]:''}</p>`)+`<button onclick="mrExit()">⬅ Leave room</button>`;const a=$('mra');if(a)a.onkeydown=e=>{if(e.key==='Enter')mrCheck()}}
+function mrLook(k){ctx();if(!mr.f.includes(k)){mr.f.push(k);sfx(600,800)}mrDraw()}
+function mrHint(){const r=MR[mr.i];if(mr.hn<2)mr.hn++;const v=$('mra').value;mrDraw();$('mra').value=v;sfx(400,500)}
+function mrCheck(){const r=MR[mr.i],v=$('mra').value.trim().toLowerCase();if(r.a.includes(v)){mr.ok=1;[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.4),i*130));mrDraw();$('mrw').animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],500)}else{tone(180,.3,'sawtooth',.1);$('mra').classList.remove('shake');void $('mra').offsetWidth;$('mra').classList.add('shake');$('mrh').textContent='Not quite. Look at your clue notes again. 🌥️'}}
+function mrNext(){if(mr.i<4){mr.i++;store.set('mrRoom',mr.i);mr.f=[];mr.hn=0;mr.ok=0;mrDraw()}else{store.set('mrRoom',0);$('mrw').innerHTML='<div style="font-size:70px" class="pop">🌻✨🗝️</div><h2>Mystery solved!</h2><p>Inside the last compartment: a tiny packet of sunflower seeds and a note.</p><p><i>“You solved every puzzle with patience and cleverness. The real treasure was the sunshine you carried with you the whole time.”</i></p><button onclick="mr={i:0,f:[],hn:0,ok:0};mrDraw()">Play again</button><button onclick="mrExit()">Back to the Arcade</button>';[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>tone(f,.5),i*160))}}
+function mrExit(){$('mrw').style.display='none'}
+$('mrgo').onclick=()=>{menu();ctx();mr.f=[];mr.hn=0;mr.ok=0;mrDraw();$('mrw').scrollIntoView({behavior:'smooth'})};
+function sunSVG(){let p='';for(let i=0;i<12;i++)p+=`<ellipse cx="100" cy="46" rx="19" ry="36" transform="rotate(${i*30} 100 100)" fill="#f5d56e" stroke="#c18f3a" stroke-width="2.5"/>`;return `<svg viewBox="0 0 200 230" width="190" role="img" aria-label="A smiling sunflower">${p}<path d="M100 138 C96 170 100 200 98 225" stroke="#6b8a52" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M98 190 C70 175 60 195 80 205 C92 205 98 198 98 190Z" fill="#8fb36f66" stroke="#6b8a52" stroke-width="3"/><path d="M99 205 C125 188 140 205 118 215 C106 217 99 212 99 205Z" fill="#8fb36f66" stroke="#6b8a52" stroke-width="3"/><circle cx="100" cy="100" r="38" fill="#8a603a" stroke="#6a4527" stroke-width="3"/><path d="M82 94 q6-7 12 0 M106 94 q6-7 12 0 M90 108 q10 9 20 0" stroke="#6f8b4e" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`}
+document.querySelectorAll('.sf').forEach(e=>e.innerHTML=sunSVG());
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ctx();show(b.dataset.go)});
+/* shared */
+let sndOff=false;const _tn=tone;tone=function(...a){if(!sndOff)_tn(...a)};
+document.querySelectorAll('.mb').forEach(b=>b.onclick=()=>{sndOff=!sndOff;document.querySelectorAll('.mb').forEach(x=>x.textContent=sndOff?'🔇':'🔊')});
+function hideG(){menu();mrExit();$('bpw').style.display=$('fmw').style.display='none';if(B)B.pause=1;if(F)F.pause=1;cancelAnimationFrame(braf)}
+const _s4=show;show=function(id){if(id!=='games'){if(B)B.pause=1;if(F)F.pause=1}_s4(id)};
+const lvBtns=(U,H,fn)=>Array.from({length:20},(_,i)=>i<U?`<button onclick="${fn}(${i+1})">${i+1}${H[i+1]?'⭐':''}</button>`:`<button class="dis" disabled>🔒${i+1}</button>`).join('');
+/* bubbles */
+const BC=['#ff6b6b','#ffd23f','#5ec26a','#4aa3ff','#c77dff','#ff9f43'],BR=18,DY=BR*1.732;
+let B=null,bpU=store.get('bpU',1),bpHi=store.get('bpHi',{}),braf=0;
+const bx=(r,c)=>BR+c*2*BR+(r%2?BR:0),by=r=>BR+r*DY,bcl=r=>r%2?9:10;
+function bnb(r,c){const e=!(r%2);return [[r,c-1],[r,c+1],[r-1,e?c-1:c],[r-1,e?c:c+1],[r+1,e?c-1:c],[r+1,e?c:c+1]].filter(([a,b])=>a>=0&&a<15&&b>=0&&b<bcl(a))}
+function bpMenu(){$('bpl').innerHTML=lvBtns(bpU,bpHi,'bpStart');$('bpw').style.display='none'}
+function bnext(){const k=B.shots++;if(B.n>=3&&k%9===8)return 20;if(B.n>=5&&k%13===12)return 21;const cs=new Set();B.g.forEach(r=>r.forEach(v=>{if(v>=0&&v<6)cs.add(v)}));const a=[...cs];return a.length?a[Math.floor(Math.random()*a.length)]:0}
+function bpStart(n){hideG();ctx();let s=n*7919;const rnd=()=>(s=s*16807%2147483647)/2147483647,rows=Math.min(9,3+Math.ceil(n/3)),nc=Math.min(6,3+Math.floor((n-1)/4)),g=[];
+for(let r=0;r<15;r++)g.push(Array(bcl(r)).fill(-1));
+for(let r=0;r<rows;r++)for(let c=0;c<bcl(r);c++){const p=c?g[r][c-1]:-1;let v=p>=0&&p<9&&rnd()<.55?p:Math.floor(rnd()*nc);if(n>=4&&r>0&&rnd()<Math.min(.12,n*.006))v=9;if(n>=8&&r>0&&rnd()<.07)v=-1;g[r][c]=v}
+B={n,g,nc,sc:0,cb:0,shots:0,miss:0,pause:0,done:0,p:null,fx:[],ax:180,ay:100};B.cur=bnext();B.nx=bnext();
+$('bpw').style.display='block';$('bpo').style.display='none';$('bpp').textContent='⏸ Pause';cancelAnimationFrame(braf);braf=requestAnimationFrame(bloop);$('bpw').scrollIntoView({behavior:'smooth'})}
+function bhit(x,y){const g=B.g;for(let r=0;r<15;r++)for(let c=0;c<bcl(r);c++)if(g[r][c]!==-1&&Math.hypot(bx(r,c)-x,by(r)-y)<2*BR-4)return 1;return 0}
+function bshoot(){const b=B;if(!b||b.p||b.pause||b.done)return;let dx=b.ax-180,dy=Math.min(b.ay-490,-30);const l=Math.hypot(dx,dy);b.p={x:180,y:490,vx:dx/l*10,vy:dy/l*10,v:b.cur};b.cur=b.nx;b.nx=bnext();tone(500,.08,'sine',.15)}
+function bstep(){const p=B.p;for(let i=0;i<2;i++){p.x+=p.vx/2;p.y+=p.vy/2;if(p.x<BR){p.x=BR;p.vx=-p.vx}if(p.x>360-BR){p.x=360-BR;p.vx=-p.vx}if(p.y<=BR||bhit(p.x,p.y))return bland()}}
+function bfx(r,c){const v=B.g[r][c];for(let i=0;i<6;i++)B.fx.push({x:bx(r,c),y:by(r),vx:Math.random()*6-3,vy:Math.random()*-5,l:22,v,f:0})}
+function bland(){const b=B,p=b.p,g=b.g;let bd=1e9,br=0,bc=0;for(let r=0;r<15;r++)for(let c=0;c<bcl(r);c++)if(g[r][c]===-1){const d=Math.hypot(bx(r,c)-p.x,by(r)-p.y);if(d<bd){bd=d;br=r;bc=c}}
+b.p=null;g[br][bc]=p.v;let pop=[];
+if(p.v===20)pop=[[br,bc],...bnb(br,bc).filter(([r,c])=>g[r][c]!==-1)];
+else{if(p.v===21){const n=bnb(br,bc).find(([r,c])=>g[r][c]>=0&&g[r][c]<6);g[br][bc]=n?g[n[0]][n[1]]:0}
+const col=g[br][bc],seen=new Set([br*20+bc]),q=[[br,bc]];while(q.length){const[r,c]=q.pop();for(const[a,d]of bnb(r,c))if(g[a][d]===col&&!seen.has(a*20+d)){seen.add(a*20+d);q.push([a,d])}}if(seen.size>=3)pop=[...seen].map(k=>[Math.floor(k/20),k%20])}
+if(pop.length){b.cb++;const m=Math.min(5,b.cb);b.sc+=pop.length*10*m;pop.forEach(([r,c])=>{bfx(r,c);g[r][c]=-1});tone(600+b.cb*60,.15,'triangle',.2);
+const ok=new Set(),q=[];for(let c=0;c<bcl(0);c++)if(g[0][c]!==-1){ok.add(c);q.push([0,c])}while(q.length){const[r,c]=q.pop();for(const[a,d]of bnb(r,c))if(g[a][d]!==-1&&!ok.has(a*20+d)){ok.add(a*20+d);q.push([a,d])}}
+let f=0;for(let r=0;r<15;r++)for(let c=0;c<bcl(r);c++)if(g[r][c]!==-1&&!ok.has(r*20+c)){b.fx.push({x:bx(r,c),y:by(r),vx:0,vy:0,l:60,v:g[r][c],f:1});g[r][c]=-1;f++}b.sc+=f*20*m}
+else{b.cb=0;b.miss++;if(b.miss>=6){b.miss=0;const cs=[...new Set(g.flat().filter(v=>v>=0&&v<6))];const mk=n=>Array.from({length:n},()=>cs.length?cs[Math.floor(Math.random()*cs.length)]:0);g.unshift(mk(9),mk(10));g.pop();g.pop();tone(200,.3,'sawtooth',.12)}}
+if(!g.flat().some(v=>v>=0&&v<6))bend(1);else if(g.some((row,r)=>r>=12&&row.some(v=>v!==-1)))bend(0)}
+function bend(w){const b=B;b.done=1;let o='';if(w){bpHi[b.n]=Math.max(bpHi[b.n]||0,b.sc);store.set('bpHi',bpHi);bpU=Math.max(bpU,Math.min(20,b.n+1));store.set('bpU',bpU);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.4),i*140));o=`<h2>${b.n===20?'You cleared all 20 levels! 🌻':'Level cleared! 🎉'}</h2><p>Score ${b.sc} (best ${bpHi[b.n]})</p>${b.n<20?`<button onclick="bpStart(${b.n+1})">Next level</button>`:''}`}else o=`<h2>The bubbles got too close 🌥️</h2><p>Score ${b.sc}. Give it another go!</p>`;
+$('bpo').innerHTML=o+`<button onclick="bpStart(${b.n})">${w?'Replay':'Try again'}</button><button onclick="bpMenu()">Levels</button>`;$('bpo').style.display='block'}
+function bub(c,x,y,v,rr=BR){c.beginPath();c.arc(x,y,rr-1,0,7);if(v===9)c.fillStyle='#8d8d99';else if(v===20)c.fillStyle='#333';else if(v===21){const k=c.createLinearGradient(x-rr,y,x+rr,y);['#ff6b6b','#ffd23f','#5ec26a','#4aa3ff','#c77dff'].forEach((q,i)=>k.addColorStop(i/4,q));c.fillStyle=k}else c.fillStyle=BC[v];c.fill();c.fillStyle='#ffffff99';c.beginPath();c.arc(x-rr/3,y-rr/3,rr/4,0,7);c.fill();if(v===20){c.font=rr+'px serif';c.textAlign='center';c.fillStyle='#000';c.fillText('💣',x,y+rr/3)}}
+function bloop(){const b=B;if(!b)return;if(!b.pause&&!b.done){if(b.p)bstep();b.fx.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=q.f?.5:.25;q.l--});b.fx=b.fx.filter(q=>q.l>0&&q.y<560)}
+const c=$('bc').getContext('2d');c.clearRect(0,0,360,520);c.strokeStyle='#e0533a88';c.setLineDash([6,6]);c.beginPath();c.moveTo(0,by(12)-BR);c.lineTo(360,by(12)-BR);c.stroke();c.setLineDash([]);
+for(let r=0;r<15;r++)for(let k=0;k<bcl(r);k++)if(b.g[r][k]!==-1)bub(c,bx(r,k),by(r),b.g[r][k]);
+for(const q of b.fx){if(q.f)bub(c,q.x,q.y,q.v);else{c.globalAlpha=q.l/22;bub(c,q.x,q.y,q.v,6);c.globalAlpha=1}}
+if(!b.p&&!b.done){let x=180,y=490,dx=b.ax-180,dy=Math.min(b.ay-490,-30);const l=Math.hypot(dx,dy);dx=dx/l*6;dy=dy/l*6;c.fillStyle='#4a3b12aa';for(let i=0;i<120;i++){x+=dx;y+=dy;if(x<BR||x>342){dx=-dx;x=Math.max(BR,Math.min(342,x))}if(y<=BR||bhit(x,y))break;if(i%3===0){c.beginPath();c.arc(x,y,2,0,7);c.fill()}}}
+if(b.p)bub(c,b.p.x,b.p.y,b.p.v);else bub(c,180,490,b.cur);bub(c,300,495,b.nx,11);
+c.fillStyle='#4a3b12';c.font='bold 16px sans-serif';c.textAlign='left';c.fillText('Lv '+b.n+'  Score '+b.sc,8,512);c.textAlign='right';c.fillText('Left '+b.g.flat().filter(v=>v>=0&&v<6).length+'  Combo ×'+Math.max(1,Math.min(5,b.cb+1)),352,512);
+if(b.pause){c.font='bold 36px sans-serif';c.textAlign='center';c.fillText('Paused',180,260)}braf=requestAnimationFrame(bloop)}
+const bcv=$('bc'),bap=e=>{const r=bcv.getBoundingClientRect();if(B){B.ax=(e.clientX-r.left)/r.width*360;B.ay=(e.clientY-r.top)/r.height*520}};
+bcv.addEventListener('pointerdown',e=>{e.preventDefault();bcv.setPointerCapture(e.pointerId);bap(e)});bcv.addEventListener('pointermove',bap);bcv.addEventListener('pointerup',e=>{bap(e);bshoot()});
+$('bpp').onclick=()=>{if(!B||B.done)return;B.pause=!B.pause;$('bpp').textContent=B.pause?'▶ Resume':'⏸ Pause'};$('bpr').onclick=()=>{if(B)bpStart(B.n)};$('bpq').onclick=()=>{cancelAnimationFrame(braf);B=null;bpMenu()};
+/* flowers */
+const FT=['🌻','🌸','🌷','🌼','🌹','🪻'],NS=7,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let F=null,fmU=store.get('fmU',1),fmHi=store.get('fmHi',{}),FS=50,fp=null;
+function fmMenu(){$('fml').innerHTML=lvBtns(fmU,fmHi,'fmStart');$('fmw').style.display='none'}
+function runsOf(M){const R=[];for(let r=0;r<NS;r++){let c=0;while(c<NS){let e=c;while(e+1<NS&&M[r][e+1]===M[r][c]&&M[r][c]>=0)e++;if(e-c>=2)R.push({d:'h',c:Array.from({length:e-c+1},(_,i)=>[r,c+i])});c=e+1}}
+for(let c=0;c<NS;c++){let r=0;while(r<NS){let e=r;while(e+1<NS&&M[e+1][c]===M[r][c]&&M[r][c]>=0)e++;if(e-r>=2)R.push({d:'v',c:Array.from({length:e-r+1},(_,i)=>[r+i,c])});r=e+1}}return R}
+const fM=()=>F.b.map(r=>r.map(x=>x?x.t:-1));
+function fmoves(){const M=fM();for(let r=0;r<NS;r++)for(let c=0;c<NS;c++){if(F.b[r][c].sp)return 1;for(const[a,d]of[[0,1],[1,0]]){if(r+a>=NS||c+d>=NS)continue;[M[r][c],M[r+a][c+d]]=[M[r+a][c+d],M[r][c]];const k=runsOf(M).length;[M[r][c],M[r+a][c+d]]=[M[r+a][c+d],M[r][c]];if(k)return 1}}return 0}
+const fmPlace=(cl,r,c)=>{cl.el.style.transform=`translate(${c*FS}px,${r*FS}px)`};
+function fmMk(t,r,c,top){const el=document.createElement('div');el.className='ft';el.textContent=FT[t];const cl={t,sp:0,el};if(top){el.style.transform=`translate(${c*FS}px,${-FS*2}px)`;requestAnimationFrame(()=>requestAnimationFrame(()=>fmPlace(cl,r,c)))}else fmPlace(cl,r,c);$('fmb').appendChild(el);return cl}
+function fmStart(n){hideG();ctx();FS=Math.floor(Math.min(364,innerWidth-56)/NS);const bd=$('fmb');bd.innerHTML='';bd.style.width=bd.style.height=FS*NS+'px';bd.style.setProperty('--s',FS+'px');const ty=Math.min(6,4+Math.floor(n/7)),mode=n%3;
+F={n,ty,mode,moves:Math.max(12,28-Math.floor(n*.6)),sc:0,got:0,sp:0,tt:n%ty,goal:mode===1?300+n*120:mode===2?8+Math.floor(n*.7):2+Math.floor(n/4),busy:0,pause:0,done:0,sel:null,b:[]};
+for(let r=0;r<NS;r++){F.b.push([]);for(let c=0;c<NS;c++){let t;do{t=Math.floor(Math.random()*ty)}while((c>1&&F.b[r][c-1].t===t&&F.b[r][c-2].t===t)||(r>1&&F.b[r-1][c].t===t&&F.b[r-2][c].t===t));F.b[r].push(fmMk(t,r,c))}}
+if(!fmoves())return fmStart(n);$('fmw').style.display='block';$('fmo').style.display='none';$('fmp').textContent='⏸ Pause';fmHud();$('fmw').scrollIntoView({behavior:'smooth'})}
+function fmHud(){const f=F;$('fmh').innerHTML=`Level ${f.n} · Moves ${f.moves} · Score ${f.sc}<br>Goal: ${f.mode===1?`reach ${f.goal} points`:f.mode===2?`collect ${f.goal} ${FT[f.tt]} (${f.got})`:`make ${f.goal} special flowers (${f.sp})`}`}
+function fmSel(p){if(F.sel){const[a,d]=F.sel;if(F.b[a][d])F.b[a][d].el.classList.remove('sel')}F.sel=p||null;if(p)F.b[p[0]][p[1]].el.classList.add('sel')}
+async function fmResolve(sw,forced){let combo=0;for(;;){const runs=runsOf(fM());if(!runs.length&&!forced.length)break;combo++;const rem=new Set(forced.map(([r,c])=>r*NS+c)),keep=new Map();forced=[];
+for(const u of runs){u.c.forEach(([r,c])=>rem.add(r*NS+c));if(u.c.length>=4){const p=(sw&&u.c.find(([r,c])=>sw.some(([a,d])=>a===r&&d===c)))||u.c[1];keep.set(p[0]*NS+p[1],u.c.length>=5?'b':u.d)}}sw=null;
+const q=[...rem],act=new Set();while(q.length){const k=q.pop(),r=Math.floor(k/NS),c=k%NS,s=F.b[r][c].sp;if(!s||act.has(k))continue;act.add(k);for(let i=0;i<NS;i++)for(let j=0;j<NS;j++){const h=s==='h'?i===r:s==='v'?j===c:Math.abs(i-r)<=1&&Math.abs(j-c)<=1;if(h&&!rem.has(i*NS+j)){rem.add(i*NS+j);q.push(i*NS+j)}}}
+for(const[k,s]of keep)if(!act.has(k)){rem.delete(k);const cl=F.b[Math.floor(k/NS)][k%NS];cl.sp=s;cl.el.dataset.s=s;F.sp++}
+for(const k of rem){const r=Math.floor(k/NS),c=k%NS,cl=F.b[r][c];if(cl.t===F.tt)F.got++;cl.el.classList.add('pop');setTimeout(e=>e.remove(),230,cl.el);F.b[r][c]=null}
+F.sc+=rem.size*10*combo;sfx(500+combo*80,700+combo*80);fmHud();await sleep(240);
+for(let c=0;c<NS;c++){const col=[];for(let r=NS-1;r>=0;r--)if(F.b[r][c])col.push(F.b[r][c]);let r=NS-1;col.forEach(cl=>{F.b[r][c]=cl;fmPlace(cl,r,c);r--});for(;r>=0;r--)F.b[r][c]=fmMk(Math.floor(Math.random()*F.ty),r,c,1)}
+await sleep(320)}}
+function fmShuf(){for(let k=0;k<200;k++){F.b.forEach(row=>row.forEach(cl=>{cl.t=Math.floor(Math.random()*F.ty)}));if(!runsOf(fM()).length&&fmoves())break}F.b.forEach(row=>row.forEach(cl=>{cl.el.textContent=FT[cl.t]}));toast('Shuffled! 🌸')}
+async function fmSwap(r1,c1,r2,c2){const f=F;if(f.busy||f.pause||f.done)return;f.busy=1;fmSel();const a=f.b[r1][c1],b=f.b[r2][c2];f.b[r1][c1]=b;f.b[r2][c2]=a;fmPlace(b,r1,c1);fmPlace(a,r2,c2);await sleep(230);
+const forced=[];if(a.sp)forced.push([r2,c2]);if(b.sp)forced.push([r1,c1]);
+if(!runsOf(fM()).length&&!forced.length){f.b[r1][c1]=a;f.b[r2][c2]=b;fmPlace(a,r1,c1);fmPlace(b,r2,c2);tone(180,.2,'sawtooth',.1);await sleep(230);f.busy=0;return}
+f.moves--;await fmResolve([[r1,c1],[r2,c2]],forced);fmHud();
+const won=f.mode===1?f.sc>=f.goal:f.mode===2?f.got>=f.goal:f.sp>=f.goal;if(won)return fmEnd(1);if(f.moves<=0)return fmEnd(0);if(!fmoves())fmShuf();f.busy=0}
+function fmEnd(w){const f=F;f.done=1;let o;if(w){const st=f.moves>=8?3:f.moves>=4?2:1;fmHi[f.n]=Math.max(fmHi[f.n]||0,f.sc);store.set('fmHi',fmHi);fmU=Math.max(fmU,Math.min(20,f.n+1));store.set('fmU',fmU);[523,659,784,1047].forEach((k,i)=>setTimeout(()=>tone(k,.4),i*140));o=`<h2>${f.n===20?'Garden complete! 🌻':'Level complete! 🌻'}</h2><p>${'⭐'.repeat(st)}</p><p>Score ${f.sc} (best ${fmHi[f.n]})</p>${f.n<20?`<button onclick="fmStart(${f.n+1})">Next level</button>`:''}`}else o=`<h2>Out of moves 🌥️</h2><p>Score ${f.sc}. You can do this!</p>`;
+$('fmo').innerHTML=o+`<button onclick="fmStart(${f.n})">${w?'Replay':'Try again'}</button><button onclick="fmMenu()">Levels</button>`;$('fmo').style.display='block'}
+$('fmb').addEventListener('pointerdown',e=>{if(!F)return;e.preventDefault();const r=$('fmb').getBoundingClientRect();fp={x:e.clientX,y:e.clientY,r:Math.floor((e.clientY-r.top)/FS),c:Math.floor((e.clientX-r.left)/FS)}});
+$('fmb').addEventListener('pointerup',e=>{if(!F||!fp||F.busy||F.pause||F.done){fp=null;return}const{r,c}=fp,dx=e.clientX-fp.x,dy=e.clientY-fp.y;fp=null;if(r<0||c<0||r>=NS||c>=NS)return;
+if(Math.max(Math.abs(dx),Math.abs(dy))>FS*.35){const h=Math.abs(dx)>Math.abs(dy),r2=r+(h?0:Math.sign(dy)),c2=c+(h?Math.sign(dx):0);if(r2>=0&&c2>=0&&r2<NS&&c2<NS)fmSwap(r,c,r2,c2);return}
+if(F.sel){const[a,d]=F.sel;if(Math.abs(a-r)+Math.abs(d-c)===1)fmSwap(a,d,r,c);else fmSel([r,c])}else fmSel([r,c])});
+$('fmp').onclick=()=>{if(!F||F.done)return;F.pause=!F.pause;$('fmp').textContent=F.pause?'▶ Resume':'⏸ Pause'};$('fmr').onclick=()=>{if(F)fmStart(F.n)};$('fmq').onclick=()=>{F=null;fmMenu()};
+bpMenu();fmMenu();
+/* message */
+$('reveal').onclick=()=>{$('reveal').style.display='none';$('pm').style.display='block';sfx(523,659)};
+</script></body></html>
